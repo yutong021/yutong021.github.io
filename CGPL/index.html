@@ -164,10 +164,15 @@ sup{font-size:.58974em;vertical-align:.78em;line-height:0;letter-spacing:-.0087e
 #training input{position:absolute;--thumb:16cqw;left:calc(22% - var(--thumb)/2);width:calc(56% + var(--thumb));height:max(46px,var(--thumb));bottom:calc(6% + var(--thumb)/2);margin:0;transform:translateY(50%);appearance:none;background:transparent;border:0;cursor:grab;touch-action:pan-y;padding:0}
 #training input:active{cursor:grabbing}
 #training input:disabled{cursor:default}
-#training input::-webkit-slider-thumb{appearance:none;background:transparent;width:var(--thumb);height:100%;border:none}
+#training input::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;background:transparent;width:var(--thumb);height:100%;border:none;box-shadow:none}
 #training input::-webkit-slider-runnable-track{height:100%;background:transparent}
 #training input::-moz-range-thumb{background:transparent;border:0;width:var(--thumb);height:100%}
 #training input::-moz-range-track{background:transparent}
+/* Keep native range gestures without painting the system thumb or its shadow. */
+@supports selector(:has(*)){
+ #training .scene input[type=range]{opacity:0}
+ #training .scene:has(input:focus-visible) .ball div{outline:2px solid var(--ink);outline-offset:3px}
+}
 #training .drag-hint{position:absolute;inset:50% auto auto 50%;width:195%;transform:translate(-50%,-50%);pointer-events:none;transition:opacity .18s}
 #training .scene:is(.explored,:has(input:disabled)) .drag-hint{opacity:0}
 #training .model{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;gap:2.5cqw;min-width:0}
